@@ -1,0 +1,4 @@
+files:
+  - source: files/dot-github/workflows/project-check.yaml
+    destination: .github/workflows/project-check.yaml
+    render: false

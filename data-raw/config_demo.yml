@@ -1,6 +1,0 @@
-default:
-  test_database:
-    server: 'server'
-    database: 'db'
-    username: 'user_name'
-    password: 'user_password'

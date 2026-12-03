@@ -1,0 +1,4 @@
+files:
+  - source: files/api/plumber.R
+    destination: api/plumber.R
+    render: false

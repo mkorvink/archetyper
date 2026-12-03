@@ -1,0 +1,61 @@
+files:
+  - source: files/README.md.mustache
+    destination: README.md
+    render: true
+  - source: files/_targets.R
+    destination: _targets.R
+    render: false
+  - source: files/R/config.R
+    destination: R/config.R
+    render: false
+  - source: files/R/data.R
+    destination: R/data.R
+    render: false
+  - source: files/R/model.R
+    destination: R/model.R
+    render: false
+  - source: files/R/evaluate.R
+    destination: R/evaluate.R
+    render: false
+  - source: files/config/default.yml
+    destination: config/default.yml
+    render: false
+  - source: files/reports/analysis.qmd.mustache
+    destination: reports/analysis.qmd
+    render: true
+  - source: files/tests/testthat.R
+    destination: tests/testthat.R
+    render: false
+  - source: files/tests/testthat/helper-load.R
+    destination: tests/testthat/helper-load.R
+    render: false
+  - source: files/tests/testthat/test-data-contract.R
+    destination: tests/testthat/test-data-contract.R
+    render: false
+  - source: files/tests/testthat/test-evaluate.R
+    destination: tests/testthat/test-evaluate.R
+    render: false
+  - source: files/tests/testthat/test-model-interface.R
+    destination: tests/testthat/test-model-interface.R
+    render: false
+  - source: files/tests/testthat/test-pipeline-smoke.R
+    destination: tests/testthat/test-pipeline-smoke.R
+    render: false
+  - source: files/dot-gitignore
+    destination: .gitignore
+    render: false
+  - source: files/dot-lintr
+    destination: .lintr
+    render: false
+  - source: files/dot-Rprofile
+    destination: .Rprofile
+    render: false
+  - source: files/rproj-template
+    destination: project.Rproj
+    render: false
+  - source: files/data/dot-gitkeep
+    destination: data/raw/.gitkeep
+    render: false
+  - source: files/data/dot-gitkeep
+    destination: data/derived/.gitkeep
+    render: false

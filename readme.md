@@ -1,73 +1,87 @@
+
 <a href='https://github.com/mkorvink/archetyper/'><img src='man/figures/archetyper_hex.png' align="right" height="139" /></a>
 
-  <!-- badges: start -->
-  [![R-CMD-check](https://github.com/mkorvink/archetyper/workflows/R-CMD-check/badge.svg)](https://github.com/mkorvink/archetyper/actions)
-  [![Codecov test coverage](https://codecov.io/gh/mkorvink/archetyper/branch/main/graph/badge.svg)](https://codecov.io/gh/mkorvink/archetyper?branch=main)
-  [![Lifecycle: maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://www.tidyverse.org/lifecycle/#maturing)
-  [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
-  [![CRAN\_Status\_Badge](http://www.r-pkg.org/badges/version/archetyper)](https://cran.r-project.org/package=archetyper)
-  [![CRAN RStudio mirror downloads](https://cranlogs.r-pkg.org/badges/grand-total/archetyper?color=blue)](https://r-pkg.org/pkg/archetyper)
-   <!-- badges: end -->
+# archetyper
+
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/mkorvink/archetyper/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mkorvink/archetyper/actions)
+[![Codecov test
+coverage](https://codecov.io/gh/mkorvink/archetyper/branch/main/graph/badge.svg)](https://app.codecov.io/gh/mkorvink/archetyper?branch=main)
+[![License: GPL
+v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+<!-- badges: end -->
+
+Documentation: <https://mkorvink.github.io/archetyper/>
 
 ## Overview
 
-'archetyper' initializes data mining and data science projects by generating common workflow components as well as peripheral files needed to support technical best practices.
+`archetyper` creates, extends, and validates dependency-aware R analysis
+projects. It composes established tools rather than replacing them: a
+[targets](https://docs.ropensci.org/targets/) pipeline, `testthat`
+tests, `lintr` configuration, optional
+[renv](https://rstudio.github.io/renv/), Git, GitHub Actions, Quarto
+report, database, and API components.
 
-<br/>
+Generated projects are ordinary R code. They do not require `archetyper`
+at run time and are versioned snapshots: updating the package never
+changes an existing project.
 
-![](man/figures/flow.png)
+## Availability
 
-## Installation
-### CRAN
-
-The easiest way to get archetyper is to install it from CRAN:
-
-``` r
-install.packages("archetyper")
-```
-To get a bug fix or use a feature from the development version, you
-can install the development version of 'archetyper' from GitHub.
-
-### Development Version
+The package was archived from CRAN on 2026-07-14 because it required the
+archived package `log4r`. Version 1.0.0 removes that dependency. Until
+the package is restored to CRAN, install from GitHub:
 
 ``` r
-#install.packages("devtools")
-devtools::install_github("mkorvink/archetyper")
+# install.packages("pak")
+pak::pak("mkorvink/archetyper")
 ```
 
 ## Usage
 
-A new project can be instantiated using the generate() function.
-
 ``` r
-#> library(archetyper)
-#> archetyper::generate("majestic_12")
-#> list.files("majestic_12/")
-[1] "data_input"        "data_output"       "data_working"      "docs"             
-[5] "majestic_12.Rproj" "models"            "R"                 "readme.md"
-[9] ".gitignore"
+library(archetyper)
 
-#> list.files("majestic_12/R")
- [1] "0_test.R"      "1_integrate.R" "2_enrich.R"    "3_model.R"     "4_evaluate.R" 
- [6] "5_present.Rmd" "api.R"         "common.R"      "explore.R"     "lint.R"       
-[11] "mediator.R"    "utilities.R"
-```
-A runnable demo project will be created with the generate_demo(). 
+list_profiles()
 
-``` r
-#> archetyper::generate_demo()
+path <- create_project("~/projects/my-analysis", profile = "analysis")
+validate_project(path)
+
+# Add an optional module to an existing project
+add_component(path, "ci")
+
+# A complete, deterministic, executable example (no downloads)
+demo <- create_demo("archetyper-demo")
+
+# Build the demo pipeline in a clean R process (requires the packages and
+# Quarto CLI listed in the demo's README)
+create_demo("archetyper-demo-run", run = TRUE)
 ```
-You can learn more about 'archetyper' in `vignette("archetyper")`.
+
+Nothing is installed implicitly. `renv = TRUE` is an explicit opt-in,
+and existing non-empty directories are never modified unless
+`overwrite = TRUE` (which first makes a backup).
+
+## Migrating from 0.1.0
+
+`generate()` and `generate_demo()` were replaced by `create_project()`
+and `create_demo()`; numbered scripts and `mediator.R` were replaced by
+a `targets` pipeline. See `NEWS.md`.
 
 ## Tutorial
 
-[![Watch the video](https://img.youtube.com/vi/ihKOJx2xwWE/maxresdefault.jpg)](https://youtu.be/ihKOJx2xwWE)
+[![Watch the
+video](https://img.youtube.com/vi/ihKOJx2xwWE/maxresdefault.jpg)](https://youtu.be/ihKOJx2xwWE)
 
-Acknowledgments
----------------
+The video describes version 0.1.0 and is out of date for 1.0.0.
 
-This readme was modeled after the dplyr readme. The 'archetyper' hex image was designed by Matthew Nethery.  Thanks to Gregor Seyer for the helpful comments in reviewing this package.
+## Acknowledgments
 
+This readme was modeled after the dplyr readme. The `archetyper` hex
+image was designed by Matthew Nethery. Thanks to Gregor Seyer for
+helpful comments in reviewing the 0.1.0 package, and to the peer
+reviewers of the accompanying manuscript.
 
 ## Code of conduct
 

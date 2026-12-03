@@ -1,10 +1,12 @@
-citHeader("To cite archetyper in publications use:")
-
-citEntry(entry = "Manual",
-    title = "archetyper: An R Package for Initializing Data Science and Data Mining Software Projects",
-    author = personList(as.person("Michael Korvink"), as.person("Matthew Nethery"), as.person("Franck Diaz-Garelli")),
-    year = "2021",
-    note = "R package version 0.1.0",
-    url = "https://CRAN.R-project.org/package=archetyper",
-  textVersion  =
-  paste("Korvink, M. [aut, cre, com], Nethery M. [ctb], Diaz-Garelli F. [ctb] R. (2021). archetyper: An R Package for Initializing Data Science and Data Mining Software Projects 0.1.0. https://CRAN.R-project.org/package=archetyper"),)
+bibentry(
+  "Manual",
+  title = "archetyper: Reproducible Analysis Project Scaffolding",
+  author = c(
+    person("Michael", "Korvink"),
+    person("Matthew A.", "Nethery"),
+    person("Franck", "Diaz-Garelli")
+  ),
+  year = format(Sys.Date(), "%Y"),
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/mkorvink/archetyper"
+)

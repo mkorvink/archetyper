@@ -1,0 +1,4 @@
+files:
+  - source: files/reports/report.qmd
+    destination: reports/report.qmd
+    render: false

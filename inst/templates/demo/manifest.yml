@@ -1,0 +1,7 @@
+files:
+  - source: files/DATA_GENERATING_MECHANISM.md
+    destination: DATA_GENERATING_MECHANISM.md
+    render: false
+  - source: files/tests/testthat/test-invalidation.R
+    destination: tests/testthat/test-invalidation.R
+    render: false

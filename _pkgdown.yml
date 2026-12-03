@@ -1,9 +1,30 @@
+url: https://mkorvink.github.io/archetyper/
+
 home:
-  title: An Archetype for Data Mining and Data Science Projects
-  description: The archetyper package generates a project template to support the data science workflow as well as peripheral components to support software best practices.
+  title: Reproducible Analysis Project Scaffolding
+  description: >-
+    archetyper creates, extends, and validates dependency-aware R analysis
+    projects built on targets, with tests, documentation, and optional renv,
+    Git, CI, report, database, and API components.
 
 template:
   opengraph:
     image:
       src: man/figures/archetyper_logo_git.png
-      alt: "A Data Science Project Archetype"
+      alt: "archetyper"
+
+reference:
+  - title: Create and extend projects
+    contents:
+      - create_project
+      - create_demo
+      - add_component
+  - title: Inspect and validate
+    contents:
+      - list_profiles
+      - validate_project
+
+articles:
+  - title: Guides
+    contents:
+      - archetyper

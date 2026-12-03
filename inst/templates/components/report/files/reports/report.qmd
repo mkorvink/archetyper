@@ -1,0 +1,7 @@
+---
+title: "Analysis report"
+format: html
+---
+
+Read results from the targets store with `targets::tar_read()` rather than
+repeating analysis logic here.

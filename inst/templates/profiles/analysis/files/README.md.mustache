@@ -1,0 +1,42 @@
+# {{project_name}}
+
+Generated with archetyper {{archetyper_version}} on {{generated_date}}.
+
+## Question
+
+Document the decision, estimand, population, unit of analysis, outcome, intended
+use, exclusions, and known limitations before extending the analysis.
+
+## Run
+
+Install the packages this project uses (nothing is installed for you):
+
+```r
+install.packages(c(
+  "targets", "tarchetypes", "testthat", "lintr", "withr", "yaml",
+  "dplyr", "tibble", "rsample", "yardstick", "glmnet", "ggplot2", "quarto"
+))
+```
+
+Rendering `reports/analysis.qmd` also needs the Quarto command-line tool.
+Run the pipeline from the project directory:
+
+```r
+targets::tar_make()
+```
+
+## Test
+
+```r
+testthat::test_dir("tests/testthat")
+lintr::lint_dir(c("R", "tests"))
+```
+
+## Project contract
+
+- Put reusable functions in `R/`.
+- Keep `_targets.R` declarative and concise.
+- Treat `data/raw/` as immutable or externally managed.
+- Write recreatable files to `data/derived/`.
+- Keep credentials outside version control.
+- Make reports consume pipeline outputs rather than repeat analysis logic.

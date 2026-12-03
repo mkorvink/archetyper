@@ -1,6 +1,14 @@
-.Rproj.user
 .Rhistory
 .RData
 .Ruserdata
-Meta
-doc
+.Rproj.user/
+.Renviron
+renv/library/
+renv/staging/
+*.Rcheck/
+*.tar.gz
+.DS_Store
+**/.DS_Store
+Thumbs.db
+doc/
+Meta/
