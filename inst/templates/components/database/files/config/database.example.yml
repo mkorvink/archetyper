@@ -1,0 +1,3 @@
+driver: "organization-approved-driver"
+server: "non-secret-server-name"
+database: "non-secret-database-name"

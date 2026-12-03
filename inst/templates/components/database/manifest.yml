@@ -1,0 +1,13 @@
+files:
+  - source: files/R/database.R
+    destination: R/database.R
+    render: false
+  - source: files/config/database.example.yml
+    destination: config/database.example.yml
+    render: false
+  - source: files/sql/README.md
+    destination: sql/README.md
+    render: false
+  - source: files/tests/testthat/test-database.R
+    destination: tests/testthat/test-database.R
+    render: false

@@ -1,0 +1,4 @@
+seed: 20260927
+test_fraction: 0.20
+decision_threshold: 0.20
+regularization_folds: 5

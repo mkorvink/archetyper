@@ -1,0 +1,34 @@
+name: project-check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        r: [release, oldrel-1]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r }}
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::targets, any::tarchetypes, any::testthat, any::lintr, any::yaml, any::withr, any::dplyr, any::tibble, any::rsample, any::yardstick, any::glmnet, any::ggplot2
+          needs: check
+      - name: Test generated project
+        shell: Rscript {0}
+        run: testthat::test_dir("tests/testthat", stop_on_failure = TRUE)
+      - name: Lint
+        shell: Rscript {0}
+        run: |
+          lints <- lintr::lint_dir(c("R", "tests"))
+          print(lints)
+          if (length(lints)) quit(status = 1)
+      - name: Reduced pipeline
+        shell: Rscript {0}
+        run: targets::tar_make(names = c("metrics", "calibration"))

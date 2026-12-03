@@ -1,0 +1,52 @@
+---
+title: "{{project_name}} analysis"
+format: html
+execute:
+  echo: true
+  warning: false
+---
+
+```{r}
+library(targets)
+library(ggplot2)
+metrics <- tar_read(metrics)
+calibration <- tar_read(calibration)
+```
+
+## Purpose
+
+This report demonstrates a reproducible analysis project. The data are synthetic
+and must not be interpreted as evidence of clinical performance.
+
+## Comparison rule
+
+The comparison rule is fixed before evaluation. Two models are fit on the
+training partition: an unpenalized logistic regression (`baseline`) and a
+lasso-regularized logistic regression (`regularized`, penalty chosen by
+cross-validation, `lambda.1se`). Both are scored once on the held-out partition.
+The primary metric is log loss (lower is better); ROC AUC, Brier score, and
+accuracy at `decision_threshold` in `config/default.yml` are secondary. No model
+is declared superior from simulated data; the table is shown to demonstrate the
+interface.
+
+## Model comparison
+
+```{r}
+metrics
+```
+
+## Calibration
+
+```{r}
+ggplot(calibration, aes(mean_predicted, observed, size = n)) +
+  geom_point() +
+  geom_abline(slope = 1, intercept = 0, linetype = 2) +
+  coord_equal() +
+  labs(x = "Mean predicted probability", y = "Observed proportion")
+```
+
+## Limitations
+
+The example is designed to demonstrate software behavior, data contracts,
+selective recomputation, and testable interfaces. It does not establish external
+validity or support clinical use.

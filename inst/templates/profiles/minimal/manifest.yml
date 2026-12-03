@@ -1,0 +1,22 @@
+files:
+  - source: files/README.md.mustache
+    destination: README.md
+    render: true
+  - source: files/_targets.R
+    destination: _targets.R
+    render: false
+  - source: files/R/functions.R
+    destination: R/functions.R
+    render: false
+  - source: files/tests/testthat.R
+    destination: tests/testthat.R
+    render: false
+  - source: files/tests/testthat/test-functions.R
+    destination: tests/testthat/test-functions.R
+    render: false
+  - source: files/dot-gitignore
+    destination: .gitignore
+    render: false
+  - source: files/rproj-template
+    destination: project.Rproj
+    render: false

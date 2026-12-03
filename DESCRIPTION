@@ -1,46 +1,45 @@
 Package: archetyper
-Type: Package
-Title: An Archetype for Data Mining and Data Science Projects
-Version: 0.1.0
+Title: Reproducible Analysis Project Scaffolding
+Version: 1.0.0
 Authors@R: c(
-    person(given = "Michael", family = "Korvink", role = c("aut", "cre", "com"), email = "mkorvink@protonmail.com"),
-    person(given = "Matthew", family = "Nethery", role = "ctb"),
-    person(given = "Franck", family = "Diaz-Garelli", role = "ctb"))
-Maintainer: Michael Korvink <mkorvink@protonmail.com>
-Description: A project template to support the data science workflow.
-License: GPL (>= 3)
-URL: https://mkorvink.github.io/archetyper/index.html
+    person("Michael", "Korvink", email = "michael_korvink@premierinc.com", role = c("aut", "cre")),
+    person("Matthew A.", "Nethery", role = "aut"),
+    person("Franck", "Diaz-Garelli", role = "aut")
+  )
+Description: Creates, extends, and validates reproducible R analysis projects.
+    Generated projects separate functions from orchestration, use 'targets' for
+    dependency-aware execution, include executable tests and documentation, and
+    optionally initialize 'renv', Git, continuous integration, reports,
+    databases, and application programming interfaces. Generated analysis code
+    is ordinary R code and does not require 'archetyper' at run time.
+License: GPL-3
+URL: https://github.com/mkorvink/archetyper, https://mkorvink.github.io/archetyper/
 BugReports: https://github.com/mkorvink/archetyper/issues
 Encoding: UTF-8
-LazyData: true
+Language: en-US
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.1.0)
 Imports:
-  here,
-  knitr,
-  log4r,
-  config,
-  tidyverse,
-  rmarkdown,
-  skimr,
-  stringr,
-  snakecase,
-  testthat (>= 3.0.0),
-  bannerCommenter,
-  feather,
-  readr,
-  ps
-RoxygenNote: 7.1.1
+    cli,
+    fs,
+    jsonlite,
+    rlang,
+    tools,
+    utils,
+    whisker,
+    yaml
 Suggests:
-  utf8,
-  xfun,
-  RCurl,
-  MASS,
-  broom,
-  caret,
-  covr,
-  gtsummary,
-  performance,
-  kableExtra
+    callr,
+    covr,
+    knitr,
+    lintr,
+    renv,
+    rmarkdown,
+    rstudioapi,
+    targets,
+    tarchetypes,
+    testthat (>= 3.2.0),
+    withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-Depends: 
-    R (>= 2.10)
